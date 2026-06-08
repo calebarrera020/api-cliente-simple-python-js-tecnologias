@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Inspira</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header class="hero">
+    <nav>
+      <a class="brand" href="/">API<span>Inspira</span></a>
+      <span class="status"><span class="status-dot"></span> API disponible</span>
+    </nav>
+
+    <div class="hero-content">
+      <p class="eyebrow">Flask + JavaScript</p>
+      <h1>Datos simples,<br><em>buenas ideas.</em></h1>
+      <p class="hero-copy">
+        Una mini API con frases para empezar bien el día y usuarios de ejemplo.
+      </p>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Endpoint /frases</p>
+          <h2>Un poco de inspiración</h2>
+        </div>
+        <button type="button" data-endpoint="/frases" data-target="frases">
+          Cargar frases
+        </button>
+      </div>
+      <div id="frases" class="content-grid" aria-live="polite">
+        <p class="empty-state">Presiona el botón para consultar las frases.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Endpoint /usuarios</p>
+          <h2>Nuestro equipo</h2>
+        </div>
+        <button type="button" data-endpoint="/usuarios" data-target="usuarios">
+          Cargar usuarios
+        </button>
+      </div>
+      <div id="usuarios" class="content-grid" aria-live="polite">
+        <p class="empty-state">Presiona el botón para consultar los usuarios.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>Construido con Flask y fetch().</footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
