@@ -1,6 +1,10 @@
+import os
+
 from flask import Flask, jsonify, render_template
 
 app = Flask(__name__)
+# Respuestas JSON legibles: los acentos se muestran tal cual, no como \u00f3.
+app.json.ensure_ascii = False
 
 FRASES = [
     {"id": 1, "texto": "Cada paso pequeño también cuenta.", "autor": "Anónimo"},
@@ -58,4 +62,10 @@ def error_interno(_error):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # El depurador solo se activa a proposito con FLASK_DEBUG=1.
+    # Nunca debe quedar encendido en un servidor accesible desde internet.
+    app.run(
+        host=os.getenv("HOST", "127.0.0.1"),
+        port=int(os.getenv("PORT", "5000")),
+        debug=os.getenv("FLASK_DEBUG", "0") == "1",
+    )
